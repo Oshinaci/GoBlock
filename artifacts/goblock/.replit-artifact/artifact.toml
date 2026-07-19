@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "GOBlock - Crypto Wallet"
+version = "1.0.0"
+id = "artifacts/goblock"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25607
+
+[services.development]
+run = "pnpm --filter @workspace/goblock run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/goblock", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/goblock/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25607"
+BASE_PATH = "/"

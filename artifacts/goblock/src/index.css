@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-success: var(--color-success);
+  --color-danger: var(--color-danger);
+
+  --font-sans: var(--app-font-sans);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root, .dark {
+  --background: 240 6% 6%;
+  --foreground: 0 0% 98%;
+  
+  --card: 240 4% 10%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 0 0% 100% / 0.08;
+  
+  --popover: 240 4% 10%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 0 0% 100% / 0.08;
+  
+  --primary: 207 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 220 100% 50%;
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 4% 65%;
+  
+  --accent: 187 100% 50%;
+  --accent-foreground: 240 6% 6%;
+  
+  --destructive: 357 81% 57%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 0 0% 100% / 0.08;
+  --input: 240 4% 16%;
+  --ring: 207 100% 50%;
+  
+  --sidebar: 240 4% 10%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-border: 0 0% 100% / 0.08;
+  --sidebar-primary: 207 100% 50%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 4% 16%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-ring: 207 100% 50%;
+  
+  --chart-1: 207 100% 50%;
+  --chart-2: 187 100% 50%;
+  --chart-3: 158 79% 43%;
+  --chart-4: 357 81% 57%;
+  --chart-5: 45 93% 47%;
+  
+  --radius: 1rem;
+  --app-font-sans: 'Geist', sans-serif;
+  
+  --color-border: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(24, 24, 27, 0.80);
+  
+  --color-success: #16C784;
+  --color-danger: #EA3943;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    background: #09090B;
+    color: #FAFAFA;
+    font-family: 'Geist', sans-serif;
+    overflow-x: hidden;
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-[12px];
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-[12px] rounded-2xl;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 149, 255, 0.5);
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 40px rgba(0, 149, 255, 0.15);
+  }
+  
+  .box-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 149, 255, 0.25);
+  }
+  
+  /* Hide scrollbar for horizontal scrolling but keep functionality */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
