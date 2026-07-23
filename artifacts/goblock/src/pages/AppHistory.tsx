@@ -1,6 +1,6 @@
-import React, { Activity, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Send, Download, ArrowLeftRight, CreditCard, ExternalLink } from 'lucide-react';
+import { Search, Send, Download, ArrowLeftRight, CreditCard, ExternalLink, Activity } from 'lucide-react';
 import { mockTransactions } from '@/lib/mock-data';
 import { formatCurrency } from '@/lib/utils';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';

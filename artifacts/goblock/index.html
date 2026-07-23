@@ -3,19 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>GOBlock - Crypto Wallet</title>
-    <meta name="description" content="GOBlock - Crypto Wallet — built on Replit. Update this description to reflect the app." />
+    <meta name="theme-color" content="#0095FF" />
+
+    <!-- Primary Meta -->
+    <title>GOBlock — Your Web3 Crypto Wallet</title>
+    <meta name="description" content="GOBlock is the easiest way to manage your crypto. Multi-chain DeFi, instant swaps, send & receive, and more — all in one beautiful wallet." />
+    <meta name="keywords" content="crypto wallet, DeFi, Web3, Ethereum, Bitcoin, Solana, swap, GOBlock" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="GOBlock - Crypto Wallet" />
-    <meta property="og:description" content="GOBlock - Crypto Wallet — built on Replit. Update this description to reflect the app." />
+    <meta name="author" content="GOBlock" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="GOBlock" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://goblock.app/" />
+    <meta property="og:title" content="GOBlock — Your Web3 Crypto Wallet" />
+    <meta property="og:description" content="The easiest way to manage your crypto. Multi-chain DeFi, instant swaps, send & receive, and more." />
+    <meta property="og:image" content="https://goblock.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GOBlock — Your Web3 Crypto Wallet" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GOBlock - Crypto Wallet" />
-    <meta name="twitter:description" content="GOBlock - Crypto Wallet — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:site" content="@goblock" />
+    <meta name="twitter:creator" content="@goblock" />
+    <meta name="twitter:title" content="GOBlock — Your Web3 Crypto Wallet" />
+    <meta name="twitter:description" content="The easiest way to manage your crypto. Multi-chain DeFi, instant swaps, send & receive, and more." />
+    <meta name="twitter:image" content="https://goblock.app/og-image.png" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GOBlock" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="GOBlock" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Prevent flash of unstyled content -->
+    <script>document.documentElement.classList.add('dark')</script>
+
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
